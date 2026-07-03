@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>snehu - Sign Up</title>
+    <style>
+        body {
+            background: #4CAF50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial;
+        }
+        .register-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        input {
+            display: block;
+            width: 90%;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 95%;
+            margin-top: 10px;
+        }
+        .links {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Create Account 🔒</h2>
+        <p style="font-size: 12px; color: gray;">Your photos will be 100% secure.</p>
+        
+        <input type="text" id="newUsername" placeholder="Choose Username">
+        <input type="tel" id="phoneNumber" placeholder="Phone Number">
+        <input type="password" id="newPassword" placeholder="Create Password">
+        
+        <button onclick="alert('Account creation system will be connected to Database soon!')">Sign Up</button>
+        
+        <div class="links">
+            <a href="index.html">Already have an account? Login</a>
+        </div>
+    </div>
+
+</body>
+</html>
