@@ -14,16 +14,35 @@
 <body>
     <div class="card">
         <h2>Login</h2>
-        <input type="text" id="user" placeholder="Username">
+        <input type="email" id="email" placeholder="Email (e.g. abc@gmail.com)">
         <input type="password" id="pass" placeholder="Password">
-        <button onclick="check()">Login</button>
+        <button onclick="login()">Login</button>
         <div class="links"><a href="register.html">Create Account</a></div>
     </div>
-    <script>
-        function check() {
-            if(document.getElementById('user').value=="snehu" && document.getElementById('pass').value=="snehu@123")
-                window.location.href = "dashboard.html";
-            else alert("Invalid Details");
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCvzziQKxczf_cx-cimB-5_mR_an1DCM4s",
+            authDomain: "snehu-cloud.firebaseapp.com",
+            projectId: "snehu-cloud",
+            storageBucket: "snehu-cloud.firebaseastorage.app",
+            messagingSenderId: "604407554485",
+            appId: "1:604407554485:web:bde70d9a3a156058dbb9fc"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.login = function() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+
+            signInWithEmailAndPassword(auth, email, pass)
+                .then(() => { window.location.href = "dashboard.html"; })
+                .catch((error) => { alert("Error: " + error.message); });
         }
     </script>
 </body>

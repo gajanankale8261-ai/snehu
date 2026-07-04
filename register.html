@@ -13,10 +13,39 @@
 <body>
     <div class="card">
         <h2>Create Account</h2>
-        <input type="text" placeholder="New Username">
-        <input type="password" placeholder="New Password">
-        <button onclick="alert('Database connection pending!')">Sign Up</button>
+        <input type="email" id="email" placeholder="Email (abc@gmail.com)">
+        <input type="password" id="pass" placeholder="Password (Minimum 6 characters)">
+        <button onclick="signUp()">Sign Up</button>
         <p><a href="index.html">Back to Login</a></p>
     </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCvzziQKxczf_cx-cimB-5_mR_an1DCM4s",
+            authDomain: "snehu-cloud.firebaseapp.com",
+            projectId: "snehu-cloud",
+            storageBucket: "snehu-cloud.firebaseastorage.app",
+            messagingSenderId: "604407554485",
+            appId: "1:604407554485:web:bde70d9a3a156058dbb9fc"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        window.signUp = function() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+            
+            createUserWithEmailAndPassword(auth, email, pass)
+                .then(() => {
+                    alert("Account Created Successfully!");
+                    window.location.href = "index.html";
+                })
+                .catch((error) => { alert(error.message); });
+        }
+    </script>
 </body>
 </html>
